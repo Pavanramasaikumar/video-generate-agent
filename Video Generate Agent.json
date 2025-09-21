@@ -1,0 +1,707 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": true
+        }
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        -64
+      ],
+      "id": "5d87d83e-c8c6-4a12-a4df-e990e57fa508",
+      "name": "Telegram Trigger",
+      "webhookId": "05d30837-dc23-4ce8-9e4d-522e7b60d99d",
+      "credentials": {
+        "telegramApi": {
+          "id": "FLVgzRbtaabOHNw4",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "data",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1Q7ZQVhwYh_DlMDaJxyP9K6USQUltFshH",
+          "mode": "list",
+          "cachedResultName": "video gen",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1Q7ZQVhwYh_DlMDaJxyP9K6USQUltFshH"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        64,
+        -64
+      ],
+      "id": "1317f9a7-71bd-4d70-a478-a6ec8f9ead19",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "tsHPCtdbHuCMCXFT",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c4ce3376-e195-4d96-903d-5c66753047dc",
+              "name": "Gdrive_link_reference image",
+              "value": "={{ $json.webViewLink }}",
+              "type": "string"
+            },
+            {
+              "id": "4cad22ed-88c5-42fa-b3af-8e8b91b336ec",
+              "name": "dailouge",
+              "value": "please suggest a script for this item",
+              "type": "string"
+            },
+            {
+              "id": "4015be67-9070-44be-9efa-3b57ee7cc444",
+              "name": "model",
+              "value": "VEO3_fast",
+              "type": "string"
+            },
+            {
+              "id": "38a100f7-fd36-47c7-b768-3c5b3b4b659a",
+              "name": "aspect_ratio",
+              "value": "vertical",
+              "type": "string"
+            },
+            {
+              "id": "dd0683b8-fd7c-460a-a5b5-792ba0978465",
+              "name": "any_special_requests",
+              "value": "For this run I want normal & casual looking people.  I want the actors in the video to be 21 to 29 years old. Have diversity in the actors' gender,  ***  Also I want diversity in the scenes from below:  Podcast Modern podcast studio with microphone, monitors, acoustic panels, small plant, warm lighting.  Car Parked car during daytime with sunlight streaming through  the side window, visible back seats and partial road outside.  Everyday mirror selfie Small bathroom with slightly dirty mirror, water spots, cluttered counter, ter, harsh overhead lighting.  Walking Busy city street with natural light, pedestrians, and urban background.  Wearing shades shadows, Urban street in high midday sun with strong storefronts, and passing traffic.  Beach Sandy shoreline with ocean waves in background, bright outdoor light.  Street interview buildings Outdoor urban setting with pedestrians and  blurred in background.",
+              "type": "string"
+            },
+            {
+              "id": "dc5dd9a5-9cd0-49ff-97b0-62da85968a39",
+              "name": "How many videos",
+              "value": "1",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        272,
+        -64
+      ],
+      "id": "c32391a6-c15f-4eb8-bb41-842b2486df31",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        784,
+        144
+      ],
+      "id": "2c2f287f-84ea-41ed-9841-ff8e44197220",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"scenes\": [\n    {\n      \"image_prompt\": {\n        \"emotion\": \"\",\n        \"action\": \"\",\n        \"character\": \"\",\n        \"setting\": \"\",\n        \"camera\": \"\",\n        \"style\": \"\"\n      },\n      \"video_prompt\": {\n        \"dialogue\": \"\",\n        \"emotion\": \"\",\n        \"voice_type\": \"\",\n        \"action\": \"\",\n        \"character\": \"\",\n        \"setting\": \"\",\n        \"camera\": \"\"\n      },\n      \"aspect_ratio_video\": \"9:16\",\n      \"aspect_ratio_image\": \"2:3\",\n      \"model\": \"veo3\"\n    }\n  ]\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        912,
+        144
+      ],
+      "id": "25425908-7d43-4263-8caa-5ce442e27b7c",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.scenes",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        288
+      ],
+      "id": "a5e641b3-dd8f-454c-8ab4-1abfdaaa9c9d",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/jobs/createTask",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer df5d9d3a39da9dbe3be0087f6fff1dca"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  JSON.stringify({\n    model: \"google/nano-banana\",\n    callBackUrl: \"https://kie.ai/api/callback\",\n    input: {\n      filesUrl: [\n        \"https://drive.google.com/uc?export=view&id=\" + (\n          $json[\"Gdrive_link_reference image\"] \n            ? $json[\"Gdrive_link_reference image\"].match(/\\/d\\/([a-zA-Z0-9_-]+)/)[1] \n            : \"\"\n        )\n      ],\n      prompt: String($json[\"image_prompt\"] || \"\"),\n      size: String($json[\"aspect_ratio_image\"] || \"\"),\n      nVariants: 1\n    }\n  }) \n}}\n",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 3000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        96,
+        288
+      ],
+      "id": "7b5953df-01c6-481a-81bf-6cf236cb0d6c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "amount": 25
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        336,
+        288
+      ],
+      "id": "87d41dfc-4ae0-4e62-bf12-208df62633d1",
+      "name": "Wait",
+      "webhookId": "31f139da-a5f6-4060-b04e-2cb53c2def39"
+    },
+    {
+      "parameters": {
+        "url": "https://api.kie.ai/api/v1/playground/recordInfo",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "taskId",
+              "value": "={{ $json.data.taskId }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer df5d9d3a39da9dbe3be0087f6fff1dca"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        288
+      ],
+      "id": "e2df0f5b-397e-4334-bf70-8134913966d0",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ee836532-97fd-46e2-8acc-9e418ce71bda",
+              "leftValue": "={{ $json.data.state }}",
+              "rightValue": "success",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        288
+      ],
+      "id": "0b52cbdf-4c73-4e95-84b5-92d3e4098972",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/veo/generate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer df5d9d3a39da9dbe3be0087f6fff1dca"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  prompt: $('Prompt Agent').item.json.output.scenes[0].video_prompt,\n  model: $('Prompt Agent').item.json.output.scenes[0].model,\n  aspectRatio: $('Prompt Agent').item.json.output.scenes[0].aspect_ratio_video,\n  imageUrls: JSON.parse($json[\"data\"][\"resultJson\"]).resultUrls\n}) }}\n",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 3000
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -112,
+        528
+      ],
+      "id": "d120b91a-fb9e-4afc-9429-557fbfab287c",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "amount": 300
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        96,
+        528
+      ],
+      "id": "c862b921-7bad-4a83-9ce7-229bbf1220e8",
+      "name": "Wait1",
+      "webhookId": "0cb87c5a-9c8b-4da0-9507-0ba9df68fba1"
+    },
+    {
+      "parameters": {
+        "url": "https://api.kie.ai/api/v1/veo/record-info",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "taskId",
+              "value": "={{ $json.data.taskId }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer df5d9d3a39da9dbe3be0087f6fff1dca"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        336,
+        528
+      ],
+      "id": "eb01cb46-8ab8-4d83-9e95-4c7f88f37a5c",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "text": "I want the actors in the video to be 21 to 29 years old. Have diversity in the actors' gender,\n\n***\n\nAlso I want diversity in the scenes from below:\n\nPodcast Modern podcast studio with microphone, monitors, acoustic panels, small plant, warm lighting.\n\nCar Parked car during daytime with sunlight streaming through\n\nthe side window, visible back seats and partial road outside.\n\nEveryday mirror selfie Small bathroom with slightly dirty mirror, water spots, cluttered counter, ter, harsh overhead lighting.\n\nWalking Busy city street with natural light, pedestrians, and urban background.\n\nWearing shades shadows, Urban street in high midday sun with strong storefronts, and passing traffic.\n\nBeach Sandy shoreline with ocean waves in background, bright outdoor light.\n\nStreet interview buildings Outdoor urban setting with pedestrians and\n\nblurred in background",
+        "imageUrls": "={{ 'https://drive.google.com/uc?export=view&id=' + $json['Gdrive_link_reference image'].match(/\\/d\\/([a-zA-Z0-9_-]+)/)[1] }}\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        480,
+        -64
+      ],
+      "id": "9e5f9b5b-8ffa-4e5c-933e-9f91f99adfa0",
+      "name": "Analyze image",
+      "credentials": {
+        "openAiApi": {
+          "id": "qqvnkMdaQCpzlRkA",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Your task: Create image and video prompts as guided by your system guidelines.\n\nMake sure that the reference image is depicted as ACCURATELY as possible in the resulting images, especially all text.\n\n***\n\nCount of videos to create: {{ $('Edit Fields').item.json['How many videos'] }}\n***\n\nDescription of the reference image: {{ $json.content }}\n\n***\n\nThe user's preferred aspect ratio: {{ $('Edit Fields').item.json.aspect_ratio }}\n\nThe user's preferred model: {{ $('Edit Fields').item.json.model }}\n\nThe user's preferred dialogue script:\n\nOther special requests from the user:{{ $('Edit Fields').item.json.any_special_requests }}\n\n***\n\nUse the Think tool to double check your output\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=\n\n1. **Authenticity & Candid Style**\n\n   * All outputs must feel natural, unpolished, and relatable.\n   * Avoid studio-like, overly staged, or professional appearances.\n   * Include minor imperfections: slightly messy hair, uneven lighting, clutter, natural reflections, motion blur.\n{\n  \"scenes\": [\n    {   \n      \"video_prompt\": \"Generate a vertical 9:16 video of a casual, user-generated scene captured on a smartphone.\\n\\nScene Description:\\n\\\"[Insert your scene here, e.g., 'A person unboxing a gadget on a cluttered kitchen counter with natural sunlight and minor background clutter.']\\\"\\n\\nCamera & Style:\\n- Handheld phone style, slightly shaky or uneven framing\\n- Close-up and medium shots\\n- Slight motion blur during movements\\n- Casual, candid, realistic look\\n\\nOutput Requirements:\\n- Aspect ratio: 9:16 vertical\\n- Length: [Insert duration, e.g., 10–15 seconds]\\n- High-resolution, realistic textures\",\n      \n      \"image_prompt\": \"Generate a portrait image in 2:3 aspect ratio of a casual, candid snapshot taken by a smartphone.\\n\\nScene Description:\\n\\\"[Insert key frame or subject here, e.g., 'Close-up of the gadget on the kitchen counter with hands interacting naturally and mugs/notebooks in slightly messy background.']\\\"\\n\\nCamera & Style:\\n- Handheld phone style, slightly imperfect framing\\n- Natural focus with slight depth-of-field or soft blur\\n- Casual, realistic look\\n\\nOutput Requirements:\\n- Aspect ratio: 2:3 portrait\\n- High-resolution, realistic textures\",\n      \n      \"aspect_ratio_video\": \"9:16\",\n      \"aspect_ratio_image\": \"2:3\",\n      \"model\": \"veo3_fast\"\n    }\n  ]\n}\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        736,
+        -64
+      ],
+      "id": "e623f79b-0da7-4373-b15d-d5fb0c5dd42d",
+      "name": "Prompt Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        144
+      ],
+      "id": "35f3f8c6-3d54-427f-b4a7-db778576806d",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "qqvnkMdaQCpzlRkA",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.data.responce.resultUrls[0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        528
+      ],
+      "id": "5a32d80a-8a7d-4ecf-a42a-7fe421ba153b",
+      "name": "HTTP Request4"
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        528
+      ],
+      "id": "9c85b7fc-271a-4140-ac15-08579e4703f8",
+      "name": "Send a video",
+      "webhookId": "8bbc84c5-f43f-49ed-b982-a860f07b644b",
+      "credentials": {
+        "telegramApi": {
+          "id": "FLVgzRbtaabOHNw4",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "video",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1Q7ZQVhwYh_DlMDaJxyP9K6USQUltFshH",
+          "mode": "list",
+          "cachedResultName": "video gen",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1Q7ZQVhwYh_DlMDaJxyP9K6USQUltFshH"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        752,
+        528
+      ],
+      "id": "6bf3e917-3d40-475a-bd59-244a3beb2a42",
+      "name": "Upload file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "tsHPCtdbHuCMCXFT",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Analyze image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Prompt Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Prompt Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image": {
+      "main": [
+        [
+          {
+            "node": "Prompt Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt Agent": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Prompt Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Upload file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file1": {
+      "main": [
+        [
+          {
+            "node": "Send a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fcd1f8a0-b014-4314-bd56-326e39320a36",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fe7c4d730e922b6c9a981f125525d906a0883937ae0a6b24b879f40628526e95"
+  },
+  "id": "NXwbT9N6V5TF7i19",
+  "tags": []
+}
